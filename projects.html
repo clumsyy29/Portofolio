@@ -11,223 +11,114 @@
 <text x='50%' y='75%' font-size='80' text-anchor='middle' fill='white' font-family='Arial, sans-serif'>Z</text>
 </svg>"
     />
-    <link rel="stylesheet" href="./assets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+      @theme inline {
+        --color-ink: var(--fc-black);
+        --color-paper: var(--fc-light);
+        --font-sans: "Inter", sans-serif;
+        --color-accent: #356a91;
+        --color-muted: var(--fc-muted);
+        --color-line: var(--fc-line);
+        --color-card: var(--fc-card);
+      }
+      @layer base {
+        :root { --fc-black: #111; --fc-light: #fcfcfc; --fc-muted: #747b83; --fc-line: #e4e6e8; --fc-card: #fff; }
+        .dark { --fc-black: #fcfcfc; --fc-light: #202020; --fc-muted: #a5adb6; --fc-line: #343a40; --fc-card: #26292e; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background-color: #bbb; }
+        body, body * { transition-property: background-color, border-color, color; transition-duration: 400ms; }
+        @media (prefers-reduced-motion: reduce) { body, body * { transition-duration: 0ms; } }
+      }
+    </style>
+    <script>
+      try { var t = localStorage.getItem("theme"); if (t === "dark-mode" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark"); } catch (e) {}
+    </script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
     <script src="./script/script.js" defer></script>
 
-    <title>Projects</title>
+    <title>Selected Work | Muhammad Zidan</title>
   </head>
-  <body>
-    <header>
-      <nav class="nav-list">
-        <div class="hamburger">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-        <ul class="menu-list">
-          <li class="menu-item"><a href="index.html">Home</a></li>
-          <li class="menu-item"><a href="about.html">About</a></li>
-          <li class="menu-item"><a href="projects.html">Projects</a></li>
-          <li class="menu-item"><a href="articles.html">Articles</a></li>
+  <body class="bg-paper font-sans text-ink">
+    <header class="fixed inset-x-0 top-0 z-[99] flex justify-center border-[#686868]">
+      <nav class="flex w-[728px] max-w-full items-center justify-between bg-paper p-5 backdrop-blur-[5px]">
+        <button id="hamburger" class="group hidden cursor-pointer max-sm:block" aria-label="Toggle menu">
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:translate-y-2 group-[.active]:rotate-45"></span>
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:opacity-0"></span>
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:-translate-y-2 group-[.active]:-rotate-45"></span>
+        </button>
+        <ul id="menu" class="flex gap-5 max-sm:fixed max-sm:top-16 max-sm:-left-full max-sm:h-screen max-sm:w-full max-sm:flex-col max-sm:rounded-[10px] max-sm:bg-paper max-sm:text-center max-sm:transition-all max-sm:duration-300 max-sm:[&.active]:left-0">
+          <li class="max-sm:my-10"><a href="index.html">Home</a></li>
+          <li class="max-sm:my-10"><a href="about.html">About</a></li>
+          <li class="max-sm:my-10"><a href="projects.html">Projects</a></li>
         </ul>
-        <div class="dark-mode-toggle" id="darkModeToggle">
-          <span class="light-icon">&#127774;</span>
-          <span class="dark-icon">&#127769;</span>
-        </div>
+        <button id="darkModeToggle" class="grid size-9 cursor-pointer place-items-center overflow-hidden rounded-full text-xl transition hover:bg-ink/10 active:scale-90" aria-label="Toggle dark mode">
+          <span class="col-start-1 row-start-1 transition-all duration-500 ease-out motion-reduce:transition-none dark:-translate-y-8 dark:rotate-90 dark:opacity-0">&#127774;</span>
+          <span class="col-start-1 row-start-1 translate-y-8 -rotate-90 opacity-0 transition-all duration-500 ease-out motion-reduce:transition-none dark:translate-y-0 dark:rotate-0 dark:opacity-100">&#127769;</span>
+        </button>
       </nav>
     </header>
-    <main>
-      <section class="projects">
-        <h1 class="project-title">Projects</h1>
-        <div class="project-content">
-          <div class="project-card">
-            <img
-              class="project-preview"
-              src="assets/img/project/Landing Page.png"
-              alt=""
-              width="100%"
-            />
-            <div class="project-desc">
-              <div class="project-card-title">
-                <h2>Kulineri</h2>
-                <div class="card-links">
-                  <a
-                    href="https://github.com/clumsyy29/landingpage"
-                    target="_blank"
-                    class="github-link"
-                  >
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a
-                    href="https://playground.skilvul.com/preview/clmqbv48iov0201ntx3m7nx2i"
-                    target="_blank"
-                    class="prev-link"
-                  >
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-              <p class="project-card-desc">
-                e-Commerce Landing Page - Skilvul Special Challenge
-              </p>
-              <div class="project-card-stack">
-                <i class="fa-brands fa-html5" style="color: #ff9500"></i>
-                <i class="fa-brands fa-css3-alt" style="color: #00a3f5"></i>
-                <i class="fa-brands fa-js" style="color: #f4df01"></i>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <img
-              class="project-preview"
-              src="assets/img/project/BMI.png"
-              alt=""
-              width="100%"
-            />
-            <div class="project-desc">
-              <div class="project-card-title">
-                <h2>BMI Calculator</h2>
-                <div class="card-links">
-                  <a
-                    href="https://github.com/clumsyy29/KalkulatorBMI"
-                    target="_blank"
-                    class="github-link"
-                  >
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a
-                    href="https://kalkulator-bmi-one.vercel.app/"
-                    target="_blank"
-                    class="prev-link"
-                  >
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-              <p class="project-card-desc">
-                Put your Height and Wight to see your BMI Health!
-              </p>
-              <div class="project-card-stack">
-                <i class="fa-brands fa-html5" style="color: #ff9500"></i>
-                <i class="fa-brands fa-css3-alt" style="color: #00a3f5"></i>
-                <i class="fa-brands fa-js" style="color: #f4df01"></i>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <img
-              class="project-preview"
-              src="assets/img/project/Background Substraction.png"
-              alt=""
-              width="100%"
-            />
-            <div class="project-desc">
-              <div class="project-card-title">
-                <h2>Object Detection</h2>
-                <div class="card-links">
-                  <a
-                    href="https://github.com/clumsyy29/BackgroundSubstraction"
-                    target="_blank"
-                    class="github-link"
-                  >
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a
-                    href="https://github.com/clumsyy29/BackgroundSubstraction"
-                    target="_blank"
-                    class="prev-link"
-                  >
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-              <p class="project-card-desc">Image Processing Task</p>
-              <div class="project-card-stack">
-                <i class="fa-brands fa-python" style="color: #3061b5"></i>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <img
-              class="project-preview"
-              src="assets/img/project/Kulineri.PNG"
-              alt=""
-              width="100%"
-            />
-            <div class="project-desc">
-              <div class="project-card-title">
-                <h2>Kulineri</h2>
-                <div class="card-links">
-                  <a
-                    href="https://github.com/clumsyy29/kulineri-frontend"
-                    target="_blank"
-                    class="github-link"
-                  >
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a
-                    href="https://kulineri-frontend.vercel.app/"
-                    target="_blank"
-                    class="prev-link"
-                  >
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-              <p class="project-card-desc">
-                MSIB - Challange | Kulineri - Taste the Archipelago: Kulineri,
-                Kunci Kelezatan Nusantara !
-              </p>
-              <div class="project-card-stack">
-                <i class="fa-brands fa-html5" style="color: #ff9500"></i>
-                <i class="fa-brands fa-css3-alt" style="color: #00a3f5"></i>
-                <i class="fa-brands fa-js" style="color: #f4df01"></i>
-                <i class="fa-brands fa-react" style="color: #61dbfb"></i>
-                <i class="fa-brands fa-node-js" style="color: #3c873a"></i>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <img
-              class="project-preview"
-              src="assets/img/project/Todos.PNG"
-              alt=""
-              width="100%"
-            />
-            <div class="project-desc">
-              <div class="project-card-title">
-                <h2>React-Todo</h2>
-                <div class="card-links">
-                  <a
-                    href="https://github.com/clumsyy29/todo-list"
-                    target="_blank"
-                    class="github-link"
-                  >
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a
-                    href="https://ayoselesaikan.vercel.app/"
-                    target="_blank"
-                    class="prev-link"
-                  >
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-              <p class="project-card-desc">Track activity for productive day</p>
-              <div class="project-card-stack">
-                <i class="fa-brands fa-react" style="color: #61dbfb"></i>
-                <i class="fa-brands fa-js" style="color: #f4df01"></i>
-                <i class="fa-brands fa-css3-alt" style="color: #00a3f5"></i>
-              </div>
-            </div>
-          </div>
+    <main class="mx-auto max-w-[728px]">
+      <section class="px-5 pt-[100px] pb-[50px] max-sm:pt-[75px]">
+        <p class="mb-3 text-[11px] font-bold tracking-[2px] text-accent">SELECTED WORK &amp; EXPERIENCE</p>
+        <h1 class="mb-[22px] text-[clamp(34px,5vw,50px)] leading-[1.1] font-bold tracking-[-1.8px]">Things I've worked on<span class="text-accent">.</span></h1>
+        <p class="mb-7 max-w-[680px] leading-[1.8] text-muted">
+          A selection of work that reflects my experience across automation,
+          data processing, and web development. Some operational workflows are
+          described at a high level to respect company confidentiality.
+        </p>
+        <div class="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+          <article class="flex min-h-[270px] flex-col items-start rounded-[9px] border border-line p-[22px] bg-accent/5">
+            <div class="mb-4 text-[21px] text-accent"><i class="fa-solid fa-chart-column"></i></div>
+            <p class="mb-2 text-[10px] font-bold tracking-[1.2px] text-accent">AUTOMATION &middot; OPERATIONAL REPORTING</p>
+            <h2 class="mb-[9px] text-[19px] font-bold tracking-[-0.4px]">Automated Reporting Workflow</h2>
+            <p class="mb-4 text-[13px] leading-[1.75] text-muted">Developed Python and SQL-based workflows to collect source data, process datasets, prepare recurring Excel reports, and deliver generated files to designated directories.</p>
+            <div class="mt-auto flex flex-wrap gap-2"><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Python</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">SQL</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Pandas</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Excel</span></div>
+            <p class="mt-3 text-[11px] text-muted">Professional experience &middot; Internal implementation details omitted.</p>
+          </article>
+          <article class="flex min-h-[270px] flex-col items-start rounded-[9px] border border-line p-[22px] bg-card">
+            <div class="mb-4 text-[21px] text-accent"><i class="fa-solid fa-computer"></i></div>
+            <p class="mb-2 text-[10px] font-bold tracking-[1.2px] text-accent">UI AUTOMATION &middot; WORKFLOW</p>
+            <h2 class="mb-[9px] text-[19px] font-bold tracking-[-0.4px]">Desktop Application Workflow Automation</h2>
+            <p class="mb-4 text-[13px] leading-[1.75] text-muted">Worked on automating repetitive application interactions, connecting FTP-based source preparation, desktop UI steps, result parsing, and output delivery.</p>
+            <div class="mt-auto flex flex-wrap gap-2"><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Python</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Playwright</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">FTP</span></div>
+            <p class="mt-3 text-[11px] text-muted">Professional experience &middot; Tool-specific details kept high-level.</p>
+          </article>
+          <article class="flex min-h-[270px] flex-col items-start rounded-[9px] border border-line p-[22px] bg-card">
+            <div class="mb-4 text-[21px] text-accent"><i class="fa-solid fa-map-location-dot"></i></div>
+            <p class="mb-2 text-[10px] font-bold tracking-[1.2px] text-accent">DATA PROCESSING &middot; GIS</p>
+            <h2 class="mb-[9px] text-[19px] font-bold tracking-[-0.4px]">Geospatial Processing Optimization</h2>
+            <p class="mb-4 text-[13px] leading-[1.75] text-muted">Developed Python scripts for QGIS workflows, with attention to memory usage and batch processing stability when handling large datasets.</p>
+            <div class="mt-auto flex flex-wrap gap-2"><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Python</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">QGIS</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Batch Processing</span></div>
+            <p class="mt-3 text-[11px] text-muted">Professional experience &middot; No proprietary datasets included.</p>
+          </article>
+          <article class="flex min-h-[270px] flex-col items-start rounded-[9px] border border-line p-[22px] bg-card">
+            <div class="mb-4 text-[21px] text-accent"><i class="fa-solid fa-store"></i></div>
+            <p class="mb-2 text-[10px] font-bold tracking-[1.2px] text-accent">WEB DEVELOPMENT &middot; MSIB PROJECT</p>
+            <h2 class="mb-[9px] text-[19px] font-bold tracking-[-0.4px]">Kulineri</h2>
+            <p class="mb-4 text-[13px] leading-[1.75] text-muted">Contributed to an e-commerce platform for Indonesian regional culinary products, including UI/UX design and responsive frontend development.</p>
+            <div class="mt-auto flex flex-wrap gap-2"><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">JavaScript</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">React</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">HTML</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">CSS</span></div>
+            <div class="mt-4 flex gap-[17px] text-xs"><a class="font-semibold hover:text-accent" href="https://github.com/clumsyy29/kulineri-frontend" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="font-semibold hover:text-accent" href="https://kulineri-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Live project <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+          </article>
+          <article class="flex min-h-[270px] flex-col items-start rounded-[9px] border border-line p-[22px] bg-card">
+            <div class="mb-4 text-[21px] text-accent"><i class="fa-solid fa-image"></i></div>
+            <p class="mb-2 text-[10px] font-bold tracking-[1.2px] text-accent">PYTHON &middot; IMAGE PROCESSING</p>
+            <h2 class="mb-[9px] text-[19px] font-bold tracking-[-0.4px]">Background Subtraction</h2>
+            <p class="mb-4 text-[13px] leading-[1.75] text-muted">An image-processing project exploring background subtraction and object detection techniques.</p>
+            <div class="mt-auto flex flex-wrap gap-2"><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Python</span><span class="rounded border border-line bg-paper px-2.5 py-1.5 text-[11px] text-muted">Image Processing</span></div>
+            <div class="mt-4 flex gap-[17px] text-xs"><a class="font-semibold hover:text-accent" href="https://github.com/clumsyy29/BackgroundSubstraction" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+          </article>
         </div>
       </section>
     </main>
+    <footer class="mx-auto max-w-[728px] px-5">
+      <div class="border-t border-ink/10 py-8 text-sm text-ink/60">
+        &copy; 2026 Muhammad Zidan &middot; Built with curiosity.
+      </div>
+    </footer>
   </body>
 </html>
