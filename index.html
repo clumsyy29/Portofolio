@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Muhammad Zidan - IT & Automation Engineer based in Jakarta. Python automation, data processing, and workflow automation." />
     <link
     rel="icon"
     type="image/svg+xml"
@@ -11,64 +12,86 @@
 <text x='50%' y='75%' font-size='80' text-anchor='middle' fill='white' font-family='Arial, sans-serif'>Z</text>
 </svg>"
   />
-    <link rel="stylesheet" href="./assets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+      @theme inline {
+        --color-ink: var(--fc-black);
+        --color-paper: var(--fc-light);
+        --font-sans: "Inter", sans-serif;
+      }
+      @layer base {
+        :root { --fc-black: #111; --fc-light: #fcfcfc; }
+        .dark { --fc-black: #fcfcfc; --fc-light: #202020; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background-color: #bbb; }
+        body, body * { transition-property: background-color, border-color, color; transition-duration: 400ms; }
+        @media (prefers-reduced-motion: reduce) { body, body * { transition-duration: 0ms; } }
+      }
+    </style>
+    <script>
+      try { var t = localStorage.getItem("theme"); if (t === "dark-mode" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark"); } catch (e) {}
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="./script/script.js" defer></script>
     <title>Home</title>
   </head>
-  <body>
-    <header>
-      <nav class="nav-list">
-        <div class="hamburger">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-        <ul class="menu-list">
-          <li class="menu-item"><a href="index.html">Home</a></li>
-          <li class="menu-item"><a href="about.html">About</a></li>
-          <li class="menu-item"><a href="projects.html">Projects</a></li>
-          <li class="menu-item"><a href="articles.html">Articles</a></li>
+  <body class="bg-paper font-sans text-ink">
+    <header class="fixed inset-x-0 top-0 z-[99] flex justify-center border-[#686868]">
+      <nav class="flex w-[728px] max-w-full items-center justify-between bg-paper p-5 backdrop-blur-[5px]">
+        <button id="hamburger" class="group hidden cursor-pointer max-sm:block" aria-label="Toggle menu">
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:translate-y-2 group-[.active]:rotate-45"></span>
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:opacity-0"></span>
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:-translate-y-2 group-[.active]:-rotate-45"></span>
+        </button>
+        <ul id="menu" class="flex gap-5 max-sm:fixed max-sm:top-16 max-sm:-left-full max-sm:h-screen max-sm:w-full max-sm:flex-col max-sm:rounded-[10px] max-sm:bg-paper max-sm:text-center max-sm:transition-all max-sm:duration-300 max-sm:[&.active]:left-0">
+          <li class="max-sm:my-10"><a href="index.html">Home</a></li>
+          <li class="max-sm:my-10"><a href="about.html">About</a></li>
+          <li class="max-sm:my-10"><a href="projects.html">Projects</a></li>
         </ul>
-       <div class="dark-mode-toggle" id="darkModeToggle">
-        <span class="light-icon">&#127774;</span>
-        <span class="dark-icon">&#127769;</span>
-       </div>
+        <button id="darkModeToggle" class="grid size-9 cursor-pointer place-items-center overflow-hidden rounded-full text-xl transition hover:bg-ink/10 active:scale-90" aria-label="Toggle dark mode">
+          <span class="col-start-1 row-start-1 transition-all duration-500 ease-out motion-reduce:transition-none dark:-translate-y-8 dark:rotate-90 dark:opacity-0">&#127774;</span>
+          <span class="col-start-1 row-start-1 translate-y-8 -rotate-90 opacity-0 transition-all duration-500 ease-out motion-reduce:transition-none dark:translate-y-0 dark:rotate-0 dark:opacity-100">&#127769;</span>
+        </button>
       </nav>
     </header>
-    <main>
-      <section class="home">
-        <section class="hero-content">
-          <div class="content-image">
-            <img src="assets/img/profile.jpeg" alt="?" />
+    <main class="mx-auto max-w-[728px]">
+      <section class="flex h-screen flex-col justify-center px-5 max-sm:pr-14">
+        <section class="mb-5 flex items-center gap-[30px]">
+          <div class="max-w-[120px]">
+            <img class="w-full rounded-full" src="assets/img/profile.jpeg" alt="Muhammad Zidan" />
           </div>
-          <div class="content-intro">
-            <h1>Hi, I am Zidan.</h1>
-            <p class="role"></p>
-            <span class="age">23, he/him.</span>
+          <div>
+            <h1 class="mb-2.5 text-3xl font-bold">Hi, I'm Muhammad Zidan.</h1>
+            <p class="mb-[5px] text-lg font-semibold">24 &amp; He/Him.</p>
+            <span class="text-sm"><i class="fa-solid fa-location-dot"></i> Jakarta, Indonesia</span>
           </div>
         </section>
-        <section class="hero-subtitle">
-          <p>
-           I'm a Tech enthusiast passionate about creating intuitive web user experiences. 
-           I have an insatiable curiosity for exploring emerging tech and trends,
-          which serves as a driving force in refining my development capabilities.
+        <section class="mb-5">
+          <p class="text-justify leading-[1.4] tracking-[0.2px]">
+            I build practical automation solutions that simplify repetitive work, streamline data workflows, and turn raw information into useful outputs. My experience spans operational automation, data processing, reporting, and web development.
+          </p>
+          <p class="mt-3 text-sm font-medium tracking-[0.2px] opacity-75">
+            Python Automation &middot; Data Processing &middot; Workflow Automation
           </p>
         </section>
-          <div class="soc-link">
-            <a href="https://www.linkedin.com/in/muhammad-zidan-b44967239/" target="_blank">
-              <i class="fa-brands fa-linkedin fa-bounce" style="color: #0A66C2;"></i>
-            </a>
-            <a href="https://github.com/clumsyy29" target="_blank">
-              <i class="fa-brands fa-square-github fa-bounce" style="color: #a3a3a3;"></i>
-            </a>
-            <a href="https://instagram.com/dann.idann?igshid=YTQwZjQ0NmI0OA==" target="_blank">
-              <i class="fa-brands fa-instagram fa-bounce" style="color: #E4405F;"></i>
-            </a>            
+        <div class="absolute top-[45%] right-2.5 flex -translate-y-1/2 flex-col gap-5 text-[25px]">
+          <a href="https://www.linkedin.com/in/muhammad-zidan-b44967239/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin fa-bounce cursor-pointer" style="color: #0A66C2;"></i>
+          </a>
+          <a href="https://github.com/clumsyy29" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-square-github fa-bounce cursor-pointer" style="color: #a3a3a3;"></i>
+          </a>
+          <a href="https://instagram.com/dann.idann?igshid=YTQwZjQ0NmI0OA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram fa-bounce cursor-pointer" style="color: #E4405F;"></i>
+          </a>
         </div>
-          </div>
-        </section>
       </section>
     </main>
+    <footer class="mx-auto max-w-[728px] px-5">
+      <div class="border-t border-ink/10 py-8 text-sm text-ink/60">
+        &copy; 2026 Muhammad Zidan &middot; Built with curiosity.
+      </div>
+    </footer>
   </body>
 </html>
