@@ -1,34 +1,47 @@
-const hamburger = document.querySelector(".hamburger");
-const navMenu = document.querySelector(".menu-list");
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("menu");
 
 hamburger.addEventListener("click", () => {
   hamburger.classList.toggle("active");
   navMenu.classList.toggle("active");
 });
 
-window.onscroll = () => {
-  const header = document.querySelector("header");
-  const fixedNav = header.offsetTop;
+const header = document.querySelector("header");
 
-  if (window.pageYOffset > fixedNav) {
-    header.style.borderBottom = "1px solid #686868";
-  } else {
-    header.style.borderBottom = "none";
+window.addEventListener("scroll", () => {
+  header.classList.toggle("border-b", window.scrollY > header.offsetTop);
+});
+
+// Theme: follow the OS setting until the visitor picks one with the toggle.
+const root = document.documentElement;
+const darkModeToggle = document.getElementById("darkModeToggle");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+const savedTheme = () => {
+  try {
+    return localStorage.getItem("theme");
+  } catch (e) {
+    return null;
   }
 };
 
-const darkModeToggle = document.getElementById("darkModeToggle");
+const syncToggleState = () => {
+  darkModeToggle.setAttribute("aria-pressed", root.classList.contains("dark"));
+};
 
-if (localStorage.getItem("theme") === "dark-mode") {
-  document.body.classList.add("dark-mode");
-}
+syncToggleState();
 
 darkModeToggle.addEventListener("click", () => {
-  const isDark = document.body.classList.toggle("dark-mode");
+  const isDark = root.classList.toggle("dark");
+  syncToggleState();
 
-  if (isDark) {
-    localStorage.setItem("theme", "dark-mode");
-  } else {
-    localStorage.removeItem("theme");
-  }
+  try {
+    localStorage.setItem("theme", isDark ? "dark-mode" : "light");
+  } catch (e) {}
+});
+
+systemDark.addEventListener("change", (event) => {
+  if (savedTheme()) return;
+  root.classList.toggle("dark", event.matches);
+  syncToggleState();
 });
