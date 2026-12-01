@@ -11,97 +11,247 @@
   <text x='50%' y='75%' font-size='80' text-anchor='middle' fill='white' font-family='Arial, sans-serif'>Z</text>
   </svg>"
     />
-    <link rel="stylesheet" href="./assets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+      @theme inline {
+        --color-ink: var(--fc-black);
+        --color-paper: var(--fc-light);
+        --font-sans: "Inter", sans-serif;
+      }
+      @layer base {
+        :root { --fc-black: #111; --fc-light: #fcfcfc; }
+        .dark { --fc-black: #fcfcfc; --fc-light: #202020; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background-color: #bbb; }
+        body, body * { transition-property: background-color, border-color, color; transition-duration: 400ms; }
+        @media (prefers-reduced-motion: reduce) { body, body * { transition-duration: 0ms; } }
+      }
+    </style>
+    <script>
+      try { var t = localStorage.getItem("theme"); if (t === "dark-mode" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark"); } catch (e) {}
+    </script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
     <script src="./script/script.js" defer></script>
-    <title>About</title>
+    <title>About | Muhammad Zidan</title>
   </head>
-  <body>
-    <header>
-      <nav class="nav-list">
-        <div class="hamburger">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-        <ul class="menu-list">
-          <li class="menu-item"><a href="index.html">Home</a></li>
-          <li class="menu-item"><a href="about.html">About</a></li>
-          <li class="menu-item"><a href="projects.html">Projects</a></li>
-          <li class="menu-item"><a href="articles.html">Articles</a></li>
+  <body class="bg-paper font-sans text-ink">
+    <header class="fixed inset-x-0 top-0 z-[99] flex justify-center border-[#686868]">
+      <nav class="flex w-[728px] max-w-full items-center justify-between bg-paper p-5 backdrop-blur-[5px]">
+        <button id="hamburger" class="group hidden cursor-pointer max-sm:block" aria-label="Toggle menu">
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:translate-y-2 group-[.active]:rotate-45"></span>
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:opacity-0"></span>
+          <span class="mx-auto my-[5px] block h-[3px] w-[25px] bg-ink transition-all duration-300 group-[.active]:-translate-y-2 group-[.active]:-rotate-45"></span>
+        </button>
+        <ul id="menu" class="flex gap-5 max-sm:fixed max-sm:top-16 max-sm:-left-full max-sm:h-screen max-sm:w-full max-sm:flex-col max-sm:rounded-[10px] max-sm:bg-paper max-sm:text-center max-sm:transition-all max-sm:duration-300 max-sm:[&.active]:left-0">
+          <li class="max-sm:my-10"><a href="index.html">Home</a></li>
+          <li class="max-sm:my-10"><a href="about.html">About</a></li>
+          <li class="max-sm:my-10"><a href="projects.html">Projects</a></li>
         </ul>
-         <div class="dark-mode-toggle" id="darkModeToggle">
-          <span class="light-icon">&#127774;</span>
-          <span class="dark-icon">&#127769;</span>
-         </div>
+        <button id="darkModeToggle" class="grid size-9 cursor-pointer place-items-center overflow-hidden rounded-full text-xl transition hover:bg-ink/10 active:scale-90" aria-label="Toggle dark mode">
+          <span class="col-start-1 row-start-1 transition-all duration-500 ease-out motion-reduce:transition-none dark:-translate-y-8 dark:rotate-90 dark:opacity-0">&#127774;</span>
+          <span class="col-start-1 row-start-1 translate-y-8 -rotate-90 opacity-0 transition-all duration-500 ease-out motion-reduce:transition-none dark:translate-y-0 dark:rotate-0 dark:opacity-100">&#127769;</span>
+        </button>
       </nav>
     </header>
-    <main>
-      <section class="about">
-        <h1 class="about-title">About Me</h1>
-        <div class="about-content">
-          <div class="about-photo">
-            <img src="assets/img/profile2.jpeg" alt="" />
+    <main class="mx-auto max-w-[728px]">
+      <section class="px-5 pt-[100px] max-sm:pt-[75px]">
+        <h1 class="mb-5 text-3xl font-bold">About Me</h1>
+        <div class="flex gap-[30px] max-sm:flex-wrap">
+          <div class="w-[800px]">
+            <img class="w-full rounded-[5px]" src="assets/img/profile2.jpeg" alt="Muhammad Zidan" />
           </div>
-          <div class="description">
-            <article>
+          <div>
+            <article class="mb-[30px] px-2.5 text-justify leading-[1.6] tracking-[0.7px] max-sm:px-[15px]">
               <p>
-                I'm <strong>Muhammad Zidan</strong>, a 23-year-old from Jakarta,
-                Indonesia.
+                I'm <strong>Muhammad Zidan</strong>, an IT professional from
+                Jakarta, Indonesia, with a background in Informatics and
+                hands-on experience in automation engineering, data processing,
+                and web development.
               </p>
             </article>
-            <article>
+            <article class="mb-[30px] px-2.5 text-justify leading-[1.6] tracking-[0.7px] max-sm:px-[15px]">
               <p>
-                I'm a tech enthusiast with a web development background,
-                now diving into OSS engineering to build reliable and efficient systems.
-                Always learning, always building!.
+                Currently working as an OSS Engineer, I focus on developing
+                automation solutions that simplify repetitive tasks and improve
+                operational workflows. My experience includes extracting data
+                from databases, web platforms, and FTP sources, processing
+                datasets with Python, automating browser-based workflows with
+                Playwright, and generating structured reports.
+              </p>
+            </article>
+            <article class="mb-[30px] px-2.5 text-justify leading-[1.6] tracking-[0.7px] max-sm:px-[15px]">
+              <p>
+                With a foundation in web development and a growing interest in
+                software engineering, I enjoy exploring practical ways to solve
+                problems through technology. Always learning, always building.
               </p>
             </article>
           </div>
         </div>
       </section>
-      <section class="tech-stack">
-        <h3 class="stack-title">Tech Stack</h3>
-        <i class="fa-brands fa-html5 fa-beat" style="color: #ff9500"></i>
-        <i class="fa-brands fa-css3-alt fa-beat" style="color: #00a3f5"></i>
-        <i class="fa-brands fa-js fa-beat" style="color: #f4df01"></i>
-        <i class="fa-brands fa-react fa-beat" style="color: #00a3f5"></i>
-        <i class="fa-brands fa-python fa-beat" style="color: #3061b5"></i>
-      </section>
-      <section class="education">
-        <h2 class="edu-title">Education</h2>
-        <div class="edu-list">
-          <div class="edu-card">
-            <h3 class="school-name">Universitas Persada Indonesia YAI</h3>
-            <span class="year">2020 - 2024</span>
-            <span class="major">Informatics</span>
+
+      <section class="px-5 pt-2.5 pb-10">
+        <h2 class="mb-5 text-2xl font-bold">What I Do</h2>
+        <div class="grid grid-cols-3 gap-4 max-sm:grid-cols-1">
+          <div class="rounded-[5px] border border-[#787878] p-4 leading-normal">
+            <i class="fa-solid fa-gears mb-2.5 text-[22px]"></i>
+            <h3 class="mb-2 text-[17px] font-bold">Workflow Automation</h3>
+            <p class="text-sm">
+              Automating repetitive operational tasks and application workflows
+              to improve efficiency and reduce manual work.
+            </p>
+          </div>
+          <div class="rounded-[5px] border border-[#787878] p-4 leading-normal">
+            <i class="fa-solid fa-table mb-2.5 text-[22px]"></i>
+            <h3 class="mb-2 text-[17px] font-bold">Data Processing &amp; Reporting</h3>
+            <p class="text-sm">
+              Extracting, transforming, and processing raw data into structured
+              datasets and automated reports.
+            </p>
+          </div>
+          <div class="rounded-[5px] border border-[#787878] p-4 leading-normal">
+            <i class="fa-solid fa-code mb-2.5 text-[22px]"></i>
+            <h3 class="mb-2 text-[17px] font-bold">Software &amp; Web Development</h3>
+            <p class="text-sm">
+              Building web applications, integrating APIs, and developing
+              practical software solutions.
+            </p>
           </div>
         </div>
       </section>
-      <section class="experience">
-        <h2 class="experience-title">Experience</h2>
-        <div class="experience-list">
-           <div class="experience-list">
-          <div class="edu-card">
-            <h3 class="company">Nexwave Indonesia</h3>
-            <span class="year">June 2025 - Present</span>
-            <span class="role">OSS Engineer </span>
+
+      <section class="px-5 pt-2.5 pb-[50px] max-sm:p-5">
+        <h2 class="mb-5 text-2xl font-bold">Tech Stack</h2>
+        <div class="mb-[18px]">
+          <h3 class="mb-2.5 text-[15px] font-semibold">Programming &amp; Data</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-brands fa-python" style="color: #3061b5"></i> Python</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-database"></i> SQL</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-table-cells"></i> Pandas</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-file-excel" style="color: #1d6f42"></i> Microsoft Excel</li>
+          </ul>
+        </div>
+        <div class="mb-[18px]">
+          <h3 class="mb-2.5 text-[15px] font-semibold">Automation &amp; Integration</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-masks-theater"></i> Playwright</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-diagram-project"></i> n8n</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-plug"></i> REST API</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-brands fa-git-alt" style="color: #f1502f"></i> Git</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-map-location-dot"></i> QGIS</li>
+          </ul>
+        </div>
+        <div class="mb-[18px]">
+          <h3 class="mb-2.5 text-[15px] font-semibold">Web Development</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-brands fa-html5" style="color: #ff9500"></i> HTML</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-brands fa-css3-alt" style="color: #00a3f5"></i> CSS</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-brands fa-js" style="color: #f4df01"></i> JavaScript</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-brands fa-react" style="color: #00a3f5"></i> React</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-[#787878] px-2.5 py-[5px] text-[13px]"><i class="fa-solid fa-wind" style="color: #38bdf8"></i> Tailwind CSS</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 p-5">
+        <h2 class="mb-5 text-2xl font-bold">Experience</h2>
+        <div>
+          <div class="mb-[30px] border-l border-ink pl-5">
+            <h3 class="mb-[5px] text-lg font-bold">OSS Engineer</h3>
+            <span class="mb-[5px] block font-medium">Nexwave Indonesia &middot; Jakarta</span>
+            <span class="mb-[15px] block text-sm font-light">June 2025 - Present</span>
+            <ul class="list-disc pl-[18px] text-sm leading-[1.6] [&>li]:mb-1">
+              <li>
+                Automate recurring daily/weekly operational reports by
+                extracting data from SQL databases, web platforms, and FTP
+                sources.
+              </li>
+              <li>
+                Build Python scripts to transform raw data into Excel report
+                formats and deliver output files to designated directories.
+              </li>
+              <li>
+                Automate repetitive browser-based workflows with Playwright.
+              </li>
+              <li>
+                Develop scripts around specialist OSS/GIS tools (NetAct Plan
+                Editor, QGIS, BODA-Lite), including Python-based QGIS batch
+                processing tuned for lower memory use and stability on large
+                datasets.
+              </li>
+            </ul>
           </div>
-          <div class="edu-card">
-            <h3 class="company">Zahir International</h3>
-            <span class="year">January 2025 - May 2025</span>
-            <span class="role">Research and Development</span>
+          <div class="mb-[30px] border-l border-ink pl-5">
+            <h3 class="mb-[5px] text-lg font-bold">Research and Development</h3>
+            <span class="mb-[5px] block font-medium">PT Zahir Internasional</span>
+            <span class="mb-[15px] block text-sm font-light">January 2025 - May 2025</span>
+            <ul class="list-disc pl-[18px] text-sm leading-[1.6] [&>li]:mb-1">
+              <li>
+                Conducted user requirements analysis to design software
+                features and system solutions.
+              </li>
+              <li>
+                Built workflow automation with n8n to integrate APIs and improve
+                team operational efficiency.
+              </li>
+            </ul>
           </div>
-          <div class="edu-card">
-            <h3 class="company">Skilvul</h3>
-            <span class="year">August 2023 - December 2023</span>
-            <span class="role">Fullstack Developer Mentee</span>
+          <div class="mb-[30px] border-l border-ink pl-5">
+            <h3 class="mb-[5px] text-lg font-bold">Full-Stack Web Development</h3>
+            <span class="mb-[5px] block font-medium">Skilvul &middot; Tech4Impact MSIB</span>
+            <span class="mb-[15px] block text-sm font-light">August 2023 - December 2023</span>
+            <ul class="list-disc pl-[18px] text-sm leading-[1.6] [&>li]:mb-1">
+              <li>
+                Developed responsive web applications using JavaScript, Tailwind
+                CSS, HTML, and RESTful APIs in an Agile environment.
+              </li>
+              <li>
+                Collaborated cross-functionally to deliver a full-stack project
+                from UI/UX design through testing.
+              </li>
+            </ul>
           </div>
         </div>
       </section>
+
+      <section class="grid grid-cols-2 p-5 max-sm:grid-cols-1">
+        <h2 class="mb-5 text-2xl font-bold">Education</h2>
+        <div>
+          <div class="mb-[30px] border-l border-ink pl-5">
+            <h3 class="mb-[5px] text-lg font-bold">Universitas Persada Indonesia YAI</h3>
+            <span class="mb-[15px] block text-sm font-light">2020 - 2024</span>
+            <span class="mb-[5px] block">Bachelor's Degree in Informatics</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-2 p-5 max-sm:grid-cols-1">
+        <h2 class="mb-5 text-2xl font-bold">Certifications</h2>
+        <div>
+          <div class="mb-[30px] border-l border-ink pl-5">
+            <h3 class="mb-[5px] text-lg font-bold">Fundamental Front-End Web Development II</h3>
+            <span class="mb-[15px] block text-sm font-light">Coding Studio &middot; Sep 2024</span>
+          </div>
+          <div class="mb-[30px] border-l border-ink pl-5">
+            <h3 class="mb-[5px] text-lg font-bold">Certificate of Graduation: Full-Stack Web Development</h3>
+            <span class="mb-[15px] block text-sm font-light">Skilvul / Tech4Impact MSIB &middot; Dec 2023</span>
+          </div>
+          <div class="mb-[30px] border-l border-ink pl-5">
+            <h3 class="mb-[5px] text-lg font-bold">Web Development &amp; Basic JavaScript</h3>
+            <span class="mb-[15px] block text-sm font-light">Skilvul &middot; Sep 2023</span>
+          </div>
+        </div>
+      </section>
+
     </main>
+    <footer class="mx-auto max-w-[728px] px-5">
+      <div class="border-t border-ink/10 py-8 text-sm text-ink/60">
+        &copy; 2026 Muhammad Zidan &middot; Built with curiosity.
+      </div>
+    </footer>
   </body>
 </html>
